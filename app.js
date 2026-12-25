@@ -22,9 +22,9 @@ function balasan() {
     <p><b>Memakai:</b> di kolom pesan WhatsApp Business ketik <b>/</b>, pilih nama balasan, periksa, lalu kirim.</p>
     <p><b>Menambah:</b> Alat bisnis → Balasan cepat → <b>+</b>. Isi nama (tanpa garis miring), tempel teksnya dari sini, simpan.</p></details>` +
     BALASAN.map(([grup, isi]) => `<div class="grup"><h3>${grup}</h3>` + isi.map(([kode, status, teks]) => {
-      const i = teks === null ? -1 : teksBalasan.push(teks) - 1;
+      const i = teks === null || teks.gambar ? -1 : teksBalasan.push(teks) - 1;
       return `<div class="kartu cari"><div class="kepala"><span class="kode">/${esc(kode)}</span><span class="cap ${status}">${CAP[status]}</span>` +
-        (i < 0 ? "</div><p class=\"ket\">Nomor rekening sengaja tidak ditulis di sini. Pakai balasan cepat ini langsung dari WhatsApp. Rekening selalu atas nama <b>CV Dolan Sawah</b>.</p></div>"
+        (teks && teks.gambar ? `</div><p class="ket">🖼️ ${teks.gambar}</p></div>` : i < 0 ? "</div><p class=\"ket\">Nomor rekening sengaja tidak ditulis di sini. Pakai balasan cepat ini langsung dari WhatsApp. Rekening selalu atas nama <b>CV Dolan Sawah</b>.</p></div>"
           : `<button class="salin" data-i="${i}">Salin</button></div><div class="teks">${esc(teks)}</div></div>`);
     }).join("") + "</div>").join("");
 }
